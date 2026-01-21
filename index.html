@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Primary Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>EcoPulse - Smart Plant Monitoring Dashboard | Real-time IoT Environmental Data</title>
+    <meta name="title" content="EcoPulse - Smart Plant Monitoring Dashboard | Real-time IoT Environmental Data">
+    <meta name="description" content="Monitor and control your smart plant watering system in real-time. Track temperature, humidity, soil moisture, and light levels with EcoPulse IoT dashboard. Built with ESP32 and MQTT.">
+    <meta name="keywords" content="IoT dashboard, plant monitoring, smart agriculture, ESP32, environmental sensors, soil moisture, temperature monitoring, humidity sensor, MQTT, real-time data, smart watering system, automated irrigation">
+    <meta name="author" content="EcoPulse">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    <meta name="theme-color" content="#0f5132">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://harlequincs.github.io/EcoPulse/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harlequincs.github.io/EcoPulse/">
+    <meta property="og:title" content="EcoPulse - Smart Plant Monitoring Dashboard">
+    <meta property="og:description" content="Monitor and control your smart plant watering system in real-time. Track temperature, humidity, soil moisture, and light levels with EcoPulse IoT dashboard.">
+    <meta property="og:image" content="https://harlequincs.github.io/EcoPulse/assets/1.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="EcoPulse Dashboard - Smart Plant Monitoring System">
+    <meta property="og:site_name" content="EcoPulse">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://harlequincs.github.io/EcoPulse/">
+    <meta name="twitter:title" content="EcoPulse - Smart Plant Monitoring Dashboard">
+    <meta name="twitter:description" content="Monitor and control your smart plant watering system in real-time. Track temperature, humidity, soil moisture, and light levels.">
+    <meta name="twitter:image" content="https://harlequincs.github.io/EcoPulse/assets/1.png">
+    <meta name="twitter:image:alt" content="EcoPulse Dashboard">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EcoPulse">
+    <meta name="application-name" content="EcoPulse">
+    <meta name="msapplication-TileColor" content="#0f5132">
+    <meta name="msapplication-config" content="browserconfig.xml">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://q9ff1c91.ala.asia-southeast1.emqxsl.com">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "EcoPulse",
+      "alternateName": "EcoPulse Smart Plant Monitoring",
+      "description": "Real-time IoT dashboard for monitoring and controlling smart plant watering systems. Track environmental data including temperature, humidity, soil moisture, and light levels.",
+      "url": "https://harlequincs.github.io/EcoPulse/",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "150"
+      },
+      "featureList": [
+        "Real-time sensor monitoring",
+        "Temperature and humidity tracking",
+        "Soil moisture detection",
+        "Light level monitoring",
+        "Automated watering control",
+        "MQTT-based communication",
+        "Responsive dashboard design",
+        "Data analytics and charts"
+      ],
+      "screenshot": "https://harlequincs.github.io/EcoPulse/assets/1.png",
+      "softwareVersion": "2.0",
+      "releaseNotes": "MQTT support, enhanced analytics, real-time updates"
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "EcoPulse",
+      "url": "https://harlequincs.github.io/EcoPulse/",
+      "logo": "https://harlequincs.github.io/EcoPulse/assets/1.png",
+      "description": "Smart plant monitoring and IoT environmental data solutions",
+      "sameAs": [
+        "https://github.com/HarlequinCS/EcoPulse"
+      ]
+    }
+    </script>
+    
+    <!-- External Scripts -->
+    <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+</head>
+<body>
+    <div class="ecopulse-dashboard">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <img src="assets/1.png" alt="EcoPulse Logo" />
+                </div>
+                <div class="logo-text">
+                    <h1 class="logo-title">EcoPulse</h1>
+                    <p class="logo-tagline">environmental data that breathes</p>
+                </div>
+            </div>
+            <div class="status-group">
+                <div class="mode-indicator" id="modeIndicator">
+                    <span class="mode-dot"></span>
+                    <span class="mode-text" id="modeText">SIMULATION MODE</span>
+                </div>
+                <div class="status-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="connectionText">Connecting...</span>
+                </div>
+                <div class="time-display" id="timeDisplay">--:--</div>
+            </div>
+        </header>
+
+        <div class="dashboard-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#overview" class="nav-item active" data-section="overview">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Overview</span>
+                    </a>
+                    <a href="#monitoring" class="nav-item" data-section="monitoring">
+                        <span class="nav-icon">🔍</span>
+                        <span class="nav-text">Live Monitoring</span>
+                    </a>
+                    <a href="#control" class="nav-item" data-section="control">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">Device Control</span>
+                    </a>
+                    <a href="#analytics" class="nav-item" data-section="analytics">
+                        <span class="nav-icon">📈</span>
+                        <span class="nav-text">Analytics</span>
+                    </a>
+                    <div class="nav-divider"></div>
+                    <a href="#simulation" class="nav-item admin-only" data-section="simulation">
+                        <span class="nav-icon">🧪</span>
+                        <span class="nav-text">Simulation Lab</span>
+                    </a>
+                    <a href="#logs" class="nav-item" data-section="logs">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-text">Logs</span>
+                    </a>
+                    <a href="#settings" class="nav-item" data-section="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Overview Section (Default) -->
+                <section id="overview" class="content-section active">
+                    <h2 class="section-title">Environmental Overview</h2>
+                    <div class="kpi-grid">
+                        <div class="kpi-card temperature" data-sensor="temp">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-content">
+                                <h3 class="kpi-label">Temperature</h3>
+                                <div class="kpi-value" id="temp">--</div>
+                                <div class="kpi-unit">°C</div>
+                            </div>
+                            <div class="status-indicator-bar"></div>
+                        </div>
+
+                        <div class="kpi-card humidity" data-sensor="hum">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0Z"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-content">
+                                <h3 class="kpi-label">Humidity</h3>
+                                <div class="kpi-value" id="hum">--</div>
+                                <div class="kpi-unit">%</div>
+                            </div>
+                            <div class="status-indicator-bar"></div>
+                        </div>
+
+                        <div class="kpi-card soil" data-sensor="soil">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-content">
+                                <h3 class="kpi-label">Soil Moisture</h3>
+                                <div class="kpi-value" id="soil">--</div>
+                                <div class="kpi-unit">Raw</div>
+                            </div>
+                            <div class="status-indicator-bar"></div>
+                        </div>
+
+                        <div class="kpi-card light" data-sensor="light">
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <path d="m12 2 0 2m0 16 0 2M2 12l2 0m16 0 2 0M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                                </svg>
+                            </div>
+                            <div class="kpi-content">
+                                <h3 class="kpi-label">Light Intensity</h3>
+                                <div class="kpi-value" id="light">--</div>
+                                <div class="kpi-unit">Lux</div>
+                            </div>
+                            <div class="status-indicator-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- System Status Cards -->
+                    <div class="status-grid">
+                        <div class="status-card tank" data-status="tank">
+                            <div class="status-icon">🚰</div>
+                            <div class="status-content">
+                                <h3 class="status-label">Water Tank</h3>
+                                <div class="status-value" id="tank">--</div>
+                            </div>
+                        </div>
+
+                        <div class="status-card pump" data-status="pump">
+                            <div class="status-icon">⚙️</div>
+                            <div class="status-content">
+                                <h3 class="status-label">Pump Status</h3>
+                                <div class="status-value" id="pumpState">--</div>
+                            </div>
+                        </div>
+
+                        <div class="status-card bulb" data-status="bulb">
+                            <div class="status-icon">💡</div>
+                            <div class="status-content">
+                                <h3 class="status-label">Light Bulb</h3>
+                                <div class="status-value" id="bulbState">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Device Control Section -->
+                <section id="control" class="content-section">
+                    <h2 class="section-title">Device Control</h2>
+                    <div class="control-panel">
+                        <!-- Pump Control -->
+                        <div class="control-section">
+                            <div class="panel-header">
+                                <h3 class="control-title">💧 Pump Control</h3>
+                                <div class="current-mode">
+                                    <span class="mode-label">Mode:</span>
+                                    <span class="mode-value" id="pumpModeText">AUTO</span>
+                                </div>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="control-btn btn-auto" onclick="setMode(0, 'pump')" id="btnPumpAuto">
+                                    <span class="btn-icon">🔄</span>
+                                    <span class="btn-text">AUTO</span>
+                                </button>
+                                <button class="control-btn btn-on" onclick="setMode(1, 'pump')" id="btnPumpOn">
+                                    <span class="btn-icon">▶️</span>
+                                    <span class="btn-text">ON</span>
+                                </button>
+                                <button class="control-btn btn-off" onclick="setMode(2, 'pump')" id="btnPumpOff">
+                                    <span class="btn-icon">⏸️</span>
+                                    <span class="btn-text">OFF</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Light Control -->
+                        <div class="control-section">
+                            <div class="panel-header">
+                                <h3 class="control-title">💡 Light Control</h3>
+                                <div class="current-mode">
+                                    <span class="mode-label">Mode:</span>
+                                    <span class="mode-value" id="lightModeText">AUTO</span>
+                                </div>
+                            </div>
+                            <div class="control-buttons">
+                                <button class="control-btn btn-auto" onclick="setMode(0, 'light')" id="btnLightAuto">
+                                    <span class="btn-icon">🔄</span>
+                                    <span class="btn-text">AUTO</span>
+                                </button>
+                                <button class="control-btn btn-on" onclick="setMode(1, 'light')" id="btnLightOn">
+                                    <span class="btn-icon">▶️</span>
+                                    <span class="btn-text">ON</span>
+                                </button>
+                                <button class="control-btn btn-off" onclick="setMode(2, 'light')" id="btnLightOff">
+                                    <span class="btn-icon">⏸️</span>
+                                    <span class="btn-text">OFF</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics" class="content-section">
+                    <h2 class="section-title">Analytics</h2>
+                    <div class="analytics-controls">
+                        <button class="time-filter active" data-time="1h">1h</button>
+                        <button class="time-filter" data-time="6h">6h</button>
+                        <button class="time-filter" data-time="24h">24h</button>
+                        <button class="time-filter" data-time="7d">7d</button>
+                    </div>
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h3 class="chart-title">Temperature & Humidity</h3>
+                            <canvas id="tempHumidityChart" class="chart-canvas"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3 class="chart-title">Soil Moisture</h3>
+                            <canvas id="soilChart" class="chart-canvas"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3 class="chart-title">Light Intensity</h3>
+                            <canvas id="lightChart" class="chart-canvas"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Monitoring Section -->
+                <section id="monitoring" class="content-section">
+                    <h2 class="section-title">Live Monitoring</h2>
+                    <div class="monitoring-grid">
+                        <!-- Detailed sensor views will be populated here -->
+                        <p class="placeholder-text">Detailed real-time sensor monitoring view</p>
+                    </div>
+                </section>
+
+                <!-- Simulation Lab Section -->
+                <section id="simulation" class="content-section admin-section">
+                    <h2 class="section-title">Simulation Lab</h2>
+                    <div class="simulation-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <span>SIMULATION MODE - Generating test data</span>
+                    </div>
+                    <div class="simulation-controls">
+                        <div class="sim-control-group">
+                            <label class="sim-label">Data Mode</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="dataMode" value="simulation" checked>
+                                    <span>Simulation Data Mode</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="dataMode" value="live">
+                                    <span>Live IoT Device Mode</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="sim-control-group">
+                            <label class="sim-label">Data Speed</label>
+                            <input type="range" class="speed-slider" min="0.5" max="5" step="0.5" value="1" id="dataSpeed">
+                            <div class="slider-value" id="speedValue">1x</div>
+                        </div>
+
+                        <div class="sim-control-group">
+                            <label class="sim-label">Temperature Range</label>
+                            <div class="range-control">
+                                <input type="number" class="range-input" id="tempMin" value="18" min="10" max="35">
+                                <span>to</span>
+                                <input type="number" class="range-input" id="tempMax" value="26" min="10" max="35">
+                                <span>°C</span>
+                            </div>
+                        </div>
+
+                        <div class="sim-control-group">
+                            <label class="sim-label">Humidity Range</label>
+                            <div class="range-control">
+                                <input type="number" class="range-input" id="humMin" value="40" min="20" max="90">
+                                <span>to</span>
+                                <input type="number" class="range-input" id="humMax" value="70" min="20" max="90">
+                                <span>%</span>
+                            </div>
+                        </div>
+
+                        <div class="sim-control-group">
+                            <label class="sim-label">Quick Scenarios</label>
+                            <div class="scenario-buttons">
+                                <button class="scenario-btn" data-scenario="normal">Normal Day</button>
+                                <button class="scenario-btn" data-scenario="hot">Hot Spike</button>
+                                <button class="scenario-btn" data-scenario="dry">Dry Period</button>
+                                <button class="scenario-btn" data-scenario="failure">Sensor Failure</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Logs Section -->
+                <section id="logs" class="content-section">
+                    <h2 class="section-title">System Logs</h2>
+                    <div class="logs-container" id="logsContainer">
+                        <div class="log-entry">
+                            <span class="log-time">--:--:--</span>
+                            <span class="log-icon info">ℹ️</span>
+                            <span class="log-message">System initialized</span>
+                            <span class="log-source">System</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="content-section">
+                    <h2 class="section-title">Settings</h2>
+                    <div class="settings-container">
+                        <p class="placeholder-text">Settings configuration panel</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# EcoPulse Security Policy
+# https://harlequincs.github.io/EcoPulse/.well-known/security.txt
+
+Contact: https://github.com/HarlequinCS/EcoPulse/security
+Expires: 2025-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://harlequincs.github.io/EcoPulse/.well-known/security.txt
+
+# Security Policy
+Policy: https://github.com/HarlequinCS/EcoPulse/security/policy
+
+# Acknowledgments
+Acknowledgments: https://github.com/HarlequinCS/EcoPulse
+
+# Project Repository
+Source: https://github.com/HarlequinCS/EcoPulse
