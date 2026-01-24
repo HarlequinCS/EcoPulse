@@ -989,6 +989,49 @@ body {
 }
 
 @media (max-width: 768px) {
+    .top-bar {
+        height: 70px;
+        padding: 0 var(--spacing-md);
+        flex-wrap: wrap;
+    }
+    
+    .logo-area {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .logo-icon {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .logo-title {
+        font-size: 1.25rem;
+    }
+    
+    .logo-tagline {
+        display: none;
+    }
+    
+    .status-group {
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+        font-size: 0.75rem;
+    }
+    
+    .mode-indicator,
+    .status-indicator {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+    
+    .mode-text {
+        font-size: 0.65rem;
+    }
+    
+    .time-display {
+        font-size: 0.75rem;
+    }
+    
     .dashboard-layout {
         flex-direction: column;
     }
@@ -997,44 +1040,280 @@ body {
         width: 100%;
         border-right: none;
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .sidebar.mobile-open {
+        max-height: 500px;
     }
     
     .sidebar-nav {
         flex-direction: row;
         overflow-x: auto;
         padding: var(--spacing-sm);
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+    
+    .sidebar-nav::-webkit-scrollbar {
+        height: 4px;
+    }
+    
+    .sidebar-nav::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
     }
     
     .nav-item {
         white-space: nowrap;
         min-width: fit-content;
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: 0.8125rem;
+    }
+    
+    .nav-icon {
+        font-size: 1.125rem;
     }
     
     .main-content {
-        padding: var(--spacing-lg);
+        padding: var(--spacing-md);
+    }
+    
+    .section-title {
+        font-size: 1.25rem;
+        margin-bottom: var(--spacing-lg);
     }
     
     .kpi-grid {
         grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .kpi-card {
+        padding: var(--spacing-md);
+    }
+    
+    .kpi-icon {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .kpi-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .kpi-value {
+        font-size: 2rem;
     }
     
     .status-grid {
         grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .status-card {
+        padding: var(--spacing-md);
+    }
+    
+    .status-icon {
+        font-size: 1.5rem;
+        width: 40px;
+    }
+    
+    .control-panel {
+        gap: var(--spacing-lg);
+    }
+    
+    .control-section {
+        padding: var(--spacing-lg);
+    }
+    
+    .panel-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
     }
     
     .control-buttons {
         flex-direction: column;
+        gap: var(--spacing-sm);
     }
     
     .control-btn {
         min-width: 100%;
+        padding: var(--spacing-md);
+        font-size: 0.9375rem;
+        min-height: 48px; /* Better touch target */
     }
     
+    .charts-container {
+        gap: var(--spacing-lg);
+    }
+    
+    .chart-card {
+        padding: var(--spacing-md);
+    }
+    
+    .chart-canvas {
+        height: 300px;
+    }
+    
+    .analytics-controls {
+        flex-wrap: wrap;
+        gap: var(--spacing-xs);
+    }
+    
+    .time-filter {
+        padding: var(--spacing-xs) var(--spacing-md);
+        font-size: 0.8125rem;
+        min-height: 36px;
+    }
+}
+
+/* Mobile Menu Toggle Button */
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--ecopulse-text-primary);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 1.25rem;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.mobile-menu-toggle:hover {
+    background: var(--ecopulse-slate);
+    border-color: var(--ecopulse-green-accent);
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+}
+
+/* Extra small devices (phones in portrait) */
+@media (max-width: 480px) {
     .top-bar {
-        padding: 0 var(--spacing-md);
+        height: 60px;
+        padding: 0 var(--spacing-sm);
     }
     
-    .logo-tagline {
-        display: none;
+    .logo-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .logo-title {
+        font-size: 1.125rem;
+    }
+    
+    .status-group {
+        gap: var(--spacing-xs);
+    }
+    
+    .mode-indicator,
+    .status-indicator {
+        padding: 4px var(--spacing-xs);
+        font-size: 0.625rem;
+    }
+    
+    .mode-text {
+        font-size: 0.6rem;
+    }
+    
+    .time-display {
+        display: none; /* Hide time on very small screens */
+    }
+    
+    .main-content {
+        padding: var(--spacing-sm);
+    }
+    
+    .kpi-card {
+        padding: var(--spacing-sm);
+        gap: var(--spacing-md);
+    }
+    
+    .kpi-value {
+        font-size: 1.75rem;
+    }
+    
+    .kpi-label {
+        font-size: 0.75rem;
+    }
+    
+    .control-section {
+        padding: var(--spacing-md);
+    }
+    
+    .control-title {
+        font-size: 1.125rem;
+    }
+    
+    .chart-canvas {
+        height: 250px;
+    }
+    
+    .log-entry {
+        grid-template-columns: 80px 24px 1fr;
+        gap: var(--spacing-xs);
+        font-size: 0.75rem;
+    }
+    
+    .log-source {
+        display: none; /* Hide source on very small screens */
+    }
+}
+
+/* Tablet specific styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .status-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .control-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .control-btn {
+        min-width: calc(50% - var(--spacing-sm));
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+    .nav-item,
+    .control-btn,
+    .time-filter,
+    .scenario-btn {
+        min-height: 44px; /* iOS recommended touch target */
+    }
+    
+    .kpi-card,
+    .status-card {
+        cursor: pointer;
+    }
+    
+    .kpi-card:active,
+    .status-card:active {
+        transform: scale(0.98);
     }
 }

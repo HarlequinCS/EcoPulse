@@ -123,6 +123,9 @@
     <div class="ecopulse-dashboard">
         <!-- Top Bar -->
         <header class="top-bar">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                ☰
+            </button>
             <div class="logo-area">
                 <div class="logo-icon">
                     <img src="assets/1.png" alt="EcoPulse Logo" />
@@ -135,7 +138,7 @@
             <div class="status-group">
                 <div class="mode-indicator" id="modeIndicator">
                     <span class="mode-dot"></span>
-                    <span class="mode-text" id="modeText">SIMULATION MODE</span>
+                    <span class="mode-text" id="modeText">LIVE MODE</span>
                 </div>
                 <div class="status-indicator">
                     <span class="status-dot" id="connectionStatus"></span>
@@ -375,11 +378,11 @@
                             <label class="sim-label">Data Mode</label>
                             <div class="radio-group">
                                 <label class="radio-option">
-                                    <input type="radio" name="dataMode" value="simulation" checked>
+                                    <input type="radio" name="dataMode" value="simulation">
                                     <span>Simulation Data Mode</span>
                                 </label>
                                 <label class="radio-option">
-                                    <input type="radio" name="dataMode" value="live">
+                                    <input type="radio" name="dataMode" value="live" checked>
                                     <span>Live IoT Device Mode</span>
                                 </label>
                             </div>

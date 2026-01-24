@@ -13,7 +13,7 @@ const CONFIG = {
     mqttCommandTopic: 'ecopulse/esp32_01/command',
     
     animationDuration: 400, // Animation duration in ms
-    simulationMode: true, // Start in simulation mode
+    simulationMode: false, // Start in live mode (changed from simulation)
     simulationSpeed: 1, // 1x = normal speed
     reconnectInterval: 5000, // Reconnect every 5 seconds if disconnected
 };
@@ -286,6 +286,42 @@ function disconnectMQTT() {
         } catch (error) {
             console.error('Error disconnecting MQTT:', error);
         }
+    }
+}
+
+// ============================================
+// Mobile Menu Toggle
+// ============================================
+
+function initMobileMenu() {
+    const menuToggle = document.getElementById('mobileMenuToggle');
+    const sidebar = document.querySelector('.sidebar');
+    
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+            menuToggle.textContent = sidebar.classList.contains('mobile-open') ? '✕' : '☰';
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('mobile-open') && 
+                !sidebar.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('mobile-open');
+                menuToggle.textContent = '☰';
+            }
+        });
+        
+        // Close menu when clicking a nav item on mobile
+        elements.navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('mobile-open');
+                    menuToggle.textContent = '☰';
+                }
+            });
+        });
     }
 }
 
@@ -1371,6 +1407,9 @@ function init() {
     console.log('EcoPulse Dashboard initialized');
     console.log('MQTT Broker:', CONFIG.mqttBroker);
     console.log('Simulation Mode:', CONFIG.simulationMode);
+    
+    // Initialize mobile menu toggle
+    initMobileMenu();
     
     // Initialize navigation
     initNavigation();
