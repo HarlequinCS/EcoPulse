@@ -118,6 +118,37 @@
     
     <!-- External Scripts -->
     <script src="https://unpkg.com/mqtt@5/dist/mqtt.min.js"></script>
+    
+    <!-- Authentication Check -->
+    <script>
+        // Check authentication before loading dashboard
+        (function() {
+            const AUTH_KEY = 'ecopulse_authenticated';
+            const SESSION_TIME_KEY = 'ecopulse_session_time';
+            
+            const isAuthenticated = sessionStorage.getItem(AUTH_KEY);
+            const sessionTime = sessionStorage.getItem(SESSION_TIME_KEY);
+            
+            if (isAuthenticated !== 'true' || !sessionTime) {
+                // Not authenticated, redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Check session expiration (24 hours)
+            const now = Date.now();
+            const sessionStart = parseInt(sessionTime);
+            const sessionDuration = 24 * 60 * 60 * 1000; // 24 hours
+            
+            if (now - sessionStart >= sessionDuration) {
+                // Session expired
+                sessionStorage.removeItem(AUTH_KEY);
+                sessionStorage.removeItem(SESSION_TIME_KEY);
+                window.location.href = 'login.html';
+                return;
+            }
+        })();
+    </script>
 </head>
 <body>
     <div class="ecopulse-dashboard">
@@ -145,6 +176,14 @@
                     <span id="connectionText">Connecting...</span>
                 </div>
                 <div class="time-display" id="timeDisplay">--:--</div>
+                <button class="logout-button" id="logoutButton" aria-label="Logout" title="Logout">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span class="logout-text">Logout</span>
+                </button>
             </div>
         </header>
 

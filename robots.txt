@@ -6,6 +6,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /private/
+Disallow: /_docs/
 
 # Sitemap location
 Sitemap: https://harlequincs.github.io/EcoPulse/sitemap.xml

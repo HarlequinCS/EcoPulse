@@ -1,0 +1,42 @@
+# EcoPulse - Git Ignore File
+# Hide development and documentation files from version control
+
+# Documentation folder
+_docs/
+.docs/
+
+# Documentation files
+*.md
+!README.md
+
+# Development files
+*.ino
+*.bak
+*.tmp
+*.log
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Build files
+dist/
+build/
+node_modules/
+
+# Backup files
+*.backup
+*.old

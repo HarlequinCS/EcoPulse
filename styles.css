@@ -247,6 +247,43 @@ body {
     letter-spacing: 1px;
 }
 
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: rgba(252, 129, 129, 0.1);
+    border: 1px solid rgba(252, 129, 129, 0.3);
+    border-radius: var(--radius-md);
+    color: var(--ecopulse-status-critical);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+.logout-button:hover {
+    background: rgba(252, 129, 129, 0.2);
+    border-color: var(--ecopulse-status-critical);
+    transform: translateY(-1px);
+}
+
+.logout-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.logout-text {
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .logout-text {
+        display: inline;
+    }
+}
+
 /* ============================================
    LAYOUT
    ============================================ */

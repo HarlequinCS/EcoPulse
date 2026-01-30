@@ -1400,6 +1400,44 @@ function stopSimulation() {
 }
 
 // ============================================
+// Authentication & Logout
+// ============================================
+
+/**
+ * Logout function - clears session and redirects to login
+ */
+function logout() {
+    // Clear session storage
+    sessionStorage.removeItem('ecopulse_authenticated');
+    sessionStorage.removeItem('ecopulse_session_time');
+    
+    // Disconnect MQTT
+    disconnectMQTT();
+    
+    // Stop simulation
+    stopSimulation();
+    
+    // Redirect to login page
+    window.location.href = 'login.html';
+}
+
+/**
+ * Initialize logout button
+ */
+function initLogout() {
+    const logoutButton = document.getElementById('logoutButton');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Show confirmation
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        });
+    }
+}
+
+// ============================================
 // Initialization
 // ============================================
 
@@ -1407,6 +1445,9 @@ function init() {
     console.log('EcoPulse Dashboard initialized');
     console.log('MQTT Broker:', CONFIG.mqttBroker);
     console.log('Simulation Mode:', CONFIG.simulationMode);
+    
+    // Initialize logout
+    initLogout();
     
     // Initialize mobile menu toggle
     initMobileMenu();
