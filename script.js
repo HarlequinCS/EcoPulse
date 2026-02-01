@@ -298,9 +298,10 @@ function initMobileMenu() {
     const sidebar = document.querySelector('.sidebar');
     
     if (menuToggle && sidebar) {
-        menuToggle.addEventListener('click', () => {
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
             sidebar.classList.toggle('mobile-open');
-            menuToggle.textContent = sidebar.classList.contains('mobile-open') ? '✕' : '☰';
+            menuToggle.classList.toggle('active');
         });
         
         // Close menu when clicking outside
@@ -309,18 +310,26 @@ function initMobileMenu() {
                 !sidebar.contains(e.target) && 
                 !menuToggle.contains(e.target)) {
                 sidebar.classList.remove('mobile-open');
-                menuToggle.textContent = '☰';
+                menuToggle.classList.remove('active');
             }
         });
         
         // Close menu when clicking a nav item on mobile
         elements.navItems.forEach(item => {
             item.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
+                if (window.innerWidth <= 1024) {
                     sidebar.classList.remove('mobile-open');
-                    menuToggle.textContent = '☰';
+                    menuToggle.classList.remove('active');
                 }
             });
+        });
+        
+        // Close menu on window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024) {
+                sidebar.classList.remove('mobile-open');
+                menuToggle.classList.remove('active');
+            }
         });
     }
 }
@@ -363,6 +372,11 @@ function switchSection(sectionId) {
     // Initialize charts if switching to analytics
     if (sectionId === 'analytics') {
         initCharts();
+    }
+    
+    // Update settings page if switching to settings
+    if (sectionId === 'settings') {
+        updateSettingsPage();
     }
 }
 
@@ -509,6 +523,9 @@ function updateConnectionStatus(status) {
         default:
             statusText.textContent = 'Connecting...';
     }
+    
+    // Update settings page
+    updateSettingsPage();
 }
 
 /**
@@ -963,9 +980,27 @@ function updateCharts() {
     // Only update if charts are available (analytics section visible)
     if (!elements.tempHumidityChart || !elements.soilChart || !elements.lightChart) return;
     
+    // Redraw charts when theme changes
     drawEnhancedChart(elements.tempHumidityChart, 'temp', 'hum', 'Temperature & Humidity', 'Temperature (°C)', 'Humidity (%)');
     drawEnhancedChart(elements.soilChart, 'soil', null, 'Soil Moisture', 'Soil Moisture (Raw)', null);
     drawEnhancedChart(elements.lightChart, 'light_val', null, 'Light Intensity', 'Light Intensity (Lux)', null);
+}
+
+// Listen for theme changes to redraw charts
+let themeObserver = null;
+function initThemeObserver() {
+    if (themeObserver) return;
+    
+    themeObserver = new MutationObserver(() => {
+        if (state.currentSection === 'analytics') {
+            updateCharts();
+        }
+    });
+    
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+    });
 }
 
 function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
@@ -975,12 +1010,15 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
     const width = canvas.width = canvas.offsetWidth;
     const height = canvas.height = 400;
     
+    // Check theme once at the beginning
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    
     const history1 = state.dataHistory[dataKey1] || [];
     const history2 = dataKey2 ? (state.dataHistory[dataKey2] || []) : null;
     
     if (history1.length === 0) {
-        // Draw empty state
-        ctx.fillStyle = '#2d3748';
+        // Draw empty state (theme-aware)
+        ctx.fillStyle = isLight ? '#f7fafc' : '#2d3748';
         ctx.fillRect(0, 0, width, height);
         ctx.fillStyle = '#718096';
         ctx.font = '14px Inter';
@@ -996,10 +1034,12 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
     // Clear canvas
     ctx.clearRect(0, 0, width, height);
     
-    // Draw background
+    // Draw background (theme-aware)
+    const bgColor1 = isLight ? '#f7fafc' : '#2d3748';
+    const bgColor2 = isLight ? '#ffffff' : '#1a1f2e';
     const gradient = ctx.createLinearGradient(0, 0, 0, height);
-    gradient.addColorStop(0, '#2d3748');
-    gradient.addColorStop(1, '#1a1f2e');
+    gradient.addColorStop(0, bgColor1);
+    gradient.addColorStop(1, bgColor2);
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, width, height);
     
@@ -1021,8 +1061,8 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
         current2 = history2[history2.length - 1].value;
     }
     
-    // Draw grid lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    // Draw grid lines (theme-aware)
+    ctx.strokeStyle = isLight ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.08)';
     ctx.lineWidth = 1;
     
     // Horizontal grid lines
@@ -1034,9 +1074,9 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
         ctx.lineTo(width - padding.right, y);
         ctx.stroke();
         
-        // Y-axis labels (left)
+        // Y-axis labels (left) (theme-aware)
         const value = max1 - (range1 / gridLines) * i;
-        ctx.fillStyle = '#cbd5e0';
+        ctx.fillStyle = isLight ? '#2d3748' : '#cbd5e0';
         ctx.font = '11px Inter';
         ctx.textAlign = 'right';
         ctx.fillText(value.toFixed(1), padding.left - 10, y + 4);
@@ -1059,7 +1099,7 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
         ctx.lineTo(x, height - padding.bottom);
         ctx.stroke();
         
-        // X-axis labels (time)
+        // X-axis labels (time) (theme-aware)
         if (history1[i * Math.floor(history1.length / timeSteps)]) {
             const point = history1[Math.min(i * Math.floor(history1.length / timeSteps), history1.length - 1)];
             const time = new Date(point.time);
@@ -1168,22 +1208,22 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
         });
     }
     
-    // Draw title
-    ctx.fillStyle = '#f7fafc';
+    // Draw title (theme-aware)
+    ctx.fillStyle = isLight ? '#1a202c' : '#f7fafc';
     ctx.font = 'bold 16px Inter';
     ctx.textAlign = 'left';
     ctx.fillText(title, padding.left, 30);
     
-    // Draw statistics box
+    // Draw statistics box (theme-aware)
     const statsY = padding.top + 10;
-    ctx.fillStyle = 'rgba(26, 31, 46, 0.8)';
+    ctx.fillStyle = isLight ? 'rgba(247, 250, 252, 0.9)' : 'rgba(26, 31, 46, 0.8)';
     ctx.fillRect(padding.left, statsY, 200, 70);
     ctx.strokeStyle = 'rgba(32, 201, 151, 0.3)';
     ctx.lineWidth = 1;
     ctx.strokeRect(padding.left, statsY, 200, 70);
     
     ctx.font = '11px Inter';
-    ctx.fillStyle = '#cbd5e0';
+    ctx.fillStyle = isLight ? '#2d3748' : '#cbd5e0';
     ctx.textAlign = 'left';
     
     // Current value
@@ -1191,8 +1231,8 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
     ctx.font = 'bold 12px Inter';
     ctx.fillText(`Current: ${current1.toFixed(1)}${label1.includes('°C') ? '°C' : label1.includes('%') ? '%' : ''}`, padding.left + 8, statsY + 20);
     
-    // Min/Max/Avg
-    ctx.fillStyle = '#cbd5e0';
+    // Min/Max/Avg (theme-aware)
+    ctx.fillStyle = isLight ? '#4a5568' : '#cbd5e0';
     ctx.font = '10px Inter';
     ctx.fillText(`Min: ${min1.toFixed(1)}  Max: ${max1.toFixed(1)}  Avg: ${avg1.toFixed(1)}`, padding.left + 8, statsY + 35);
     
@@ -1200,7 +1240,7 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
         ctx.fillStyle = '#4299e1';
         ctx.font = 'bold 12px Inter';
         ctx.fillText(`Current: ${current2.toFixed(1)}%`, padding.left + 8, statsY + 50);
-        ctx.fillStyle = '#cbd5e0';
+        ctx.fillStyle = isLight ? '#4a5568' : '#cbd5e0';
         ctx.font = '10px Inter';
         ctx.fillText(`Min: ${min2.toFixed(1)}  Max: ${max2.toFixed(1)}  Avg: ${avg2.toFixed(1)}`, padding.left + 8, statsY + 65);
     }
@@ -1209,10 +1249,10 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
     const legendX = width - padding.right - 150;
     const legendY = padding.top + 10;
     
-    // Legend for line 1
+    // Legend for line 1 (theme-aware)
     ctx.fillStyle = '#20c997';
     ctx.fillRect(legendX, legendY, 12, 2);
-    ctx.fillStyle = '#cbd5e0';
+    ctx.fillStyle = isLight ? '#2d3748' : '#cbd5e0';
     ctx.font = '11px Inter';
     ctx.textAlign = 'left';
     ctx.fillText(label1, legendX + 18, legendY + 8);
@@ -1221,11 +1261,11 @@ function drawEnhancedChart(canvas, dataKey1, dataKey2, title, label1, label2) {
     if (history2 && dataKey2) {
         ctx.fillStyle = '#4299e1';
         ctx.fillRect(legendX, legendY + 20, 12, 2);
-        ctx.fillStyle = '#cbd5e0';
+        ctx.fillStyle = isLight ? '#2d3748' : '#cbd5e0';
         ctx.fillText(label2, legendX + 18, legendY + 28);
     }
     
-    // Draw Y-axis labels
+    // Draw Y-axis labels (theme-aware)
     ctx.fillStyle = '#718096';
     ctx.font = '11px Inter';
     ctx.textAlign = 'right';
@@ -1438,6 +1478,84 @@ function initLogout() {
 }
 
 // ============================================
+// Theme Management
+// ============================================
+
+/**
+ * Initialize theme system
+ */
+function initTheme() {
+    // Check for saved theme preference or default to dark
+    const savedTheme = localStorage.getItem('ecopulse_theme') || 'dark';
+    setTheme(savedTheme);
+    
+    // Theme toggle button in header
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+    }
+    
+    // Theme toggle in settings
+    const themeToggleLarge = document.getElementById('themeToggleLarge');
+    if (themeToggleLarge) {
+        themeToggleLarge.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+    }
+    
+    // Update theme toggle label
+    updateThemeToggleLabel();
+}
+
+/**
+ * Set theme
+ */
+function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('ecopulse_theme', theme);
+    updateThemeToggleLabel();
+    addLog('info', `Theme switched to ${theme} mode`, 'System');
+}
+
+/**
+ * Update theme toggle label
+ */
+function updateThemeToggleLabel() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const themeToggleLarge = document.getElementById('themeToggleLarge');
+    if (themeToggleLarge) {
+        const label = themeToggleLarge.querySelector('.theme-toggle-label');
+        if (label) {
+            label.textContent = currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+        }
+    }
+}
+
+/**
+ * Update settings page with current status
+ */
+function updateSettingsPage() {
+    const settingsConnectionStatus = document.getElementById('settingsConnectionStatus');
+    const settingsModeStatus = document.getElementById('settingsModeStatus');
+    
+    if (settingsConnectionStatus) {
+        settingsConnectionStatus.textContent = state.connectionStatus === 'connected' ? 'Connected' : 
+                                                state.connectionStatus === 'disconnected' ? 'Disconnected' : 
+                                                'Connecting...';
+    }
+    
+    if (settingsModeStatus) {
+        settingsModeStatus.textContent = CONFIG.simulationMode ? 'Simulation' : 'Live';
+    }
+}
+
+// ============================================
 // Initialization
 // ============================================
 
@@ -1445,6 +1563,10 @@ function init() {
     console.log('EcoPulse Dashboard initialized');
     console.log('MQTT Broker:', CONFIG.mqttBroker);
     console.log('Simulation Mode:', CONFIG.simulationMode);
+    
+    // Initialize theme system
+    initTheme();
+    initThemeObserver();
     
     // Initialize logout
     initLogout();
@@ -1476,6 +1598,10 @@ function init() {
     } else {
         initMQTT();
     }
+    
+    // Update settings page periodically
+    setInterval(updateSettingsPage, 1000);
+    updateSettingsPage();
     
     // Make setMode available globally
     window.setMode = setMode;
